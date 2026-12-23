@@ -65,6 +65,10 @@ struct Config: Codable {
     var tidyAuto = false
     /// 새 버전이 나오면 알아서 받아 설치하고 다시 시작할지 (끄면 알리기만)
     var autoUpdate = true
+    /// 모니터 입력 전환: 단축키로 보낼 입력값 (DisplayPort 1 = 15, HDMI 1 = 17 …)
+    var monitorInput = 15
+    /// 입력을 바꿀 모니터 이름의 일부. nil 이면 연결된 외부 모니터 전부.
+    var monitorName: String?
 
     init() {}
 
@@ -89,6 +93,8 @@ struct Config: Codable {
         tidyDownloadDays = try c.decodeIfPresent(Int.self, forKey: .tidyDownloadDays) ?? 30
         tidyAuto = try c.decodeIfPresent(Bool.self, forKey: .tidyAuto) ?? false
         autoUpdate = try c.decodeIfPresent(Bool.self, forKey: .autoUpdate) ?? true
+        monitorInput = try c.decodeIfPresent(Int.self, forKey: .monitorInput) ?? 15
+        monitorName = try c.decodeIfPresent(String.self, forKey: .monitorName)
     }
 }
 

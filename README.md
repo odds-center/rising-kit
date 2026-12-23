@@ -12,7 +12,7 @@ Swift 네이티브, 외부 의존성 없음, 그리고 전부 **MCP 로 조절**
 ![platform](https://img.shields.io/badge/platform-macOS%2014%2B-8b919c)
 ![swift](https://img.shields.io/badge/Swift-5.9%2B-f05138)
 ![dependencies](https://img.shields.io/badge/dependencies-0-3fcf8e)
-![mcp](https://img.shields.io/badge/MCP-17%20tools-7c8aff)
+![mcp](https://img.shields.io/badge/MCP-18%20tools-7c8aff)
 
 [설치](#설치) · [기능](#기능) · [단축키](#단축키) · [Claude 연결](#claude-에서-쓰기-mcp) · [개발](#개발)
 
@@ -40,6 +40,7 @@ Swift 네이티브, 외부 의존성 없음, 그리고 전부 **MCP 로 조절**
 | 📄 | **PDF → PNG** — 끌어다 놓으면 쪽마다 이미지로 | — |
 | 🎧 | **좌우 음량 고정** — 균형이 틀어지면 가운데로 | Balance Lock |
 | 🔈 | **소리 출력 장치 고정** — 연결이 바뀌어도 정해 둔 순서대로 | — |
+| 🖥️ | **모니터 입력 전환** — 모니터 하나를 다른 컴퓨터와 같이 쓸 때 단축키로 넘기기 | BetterDisplay |
 | 🤖 | **MCP 서버** — 위 기능을 Claude 가 직접 조작 | — |
 
 ## 설치
@@ -258,6 +259,17 @@ api - 결제 오류 수정
 끼어들어 출력이 바뀌었을 때 연결된 것 중 가장 위 순위의 장치로 되돌립니다. 순서는 ▲▼ 로 바꾸고,
 메뉴에서 직접 고른 장치는 맨 위로 올라갑니다. 음장 효과나 이퀄라이저는 다루지 않습니다.
 
+### 🖥️ 모니터 입력 전환 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>M</kbd>
+
+모니터 하나에 맥과 다른 컴퓨터(예: 윈도우 PC)를 같이 꽂아 쓸 때, 단축키로 모니터 입력을 상대 쪽으로 넘깁니다.
+모니터에 DDC/CI 명령을 직접 보내므로 두 컴퓨터가 서로 통신할 필요는 없습니다.
+윈도우 쪽은 [Rising Kit for Windows](https://github.com/odds-center/rising-kit-windows) 의 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd> 으로 맥에 돌려줍니다.
+
+- 기본은 **DisplayPort 1(15)** 로 넘깁니다. 다른 입력이면 설정 파일의 `monitorInput` (HDMI 1 = 17, HDMI 2 = 18, DisplayPort 2 = 16, USB-C = 27) 을 바꾸거나, Claude 에게 `monitor_input` 으로 바꿔 달라고 합니다.
+- 외부 모니터가 여럿이면 `monitorName` 에 그 모니터 이름의 일부를 넣어야 다른 모니터까지 넘어가지 않습니다.
+- 모니터 메뉴(OSD)에서 **DDC/CI** 가 켜져 있어야 합니다.
+- Apple Silicon 맥에서만 됩니다. 맥 본체 HDMI 포트는 DDC 가 안 되는 기종이 있어, 안 되면 USB-C → HDMI/DP 케이블로 연결합니다.
+
 ### 🏦 은행 보안 프로그램 스위치
 
 AhnLab Safe Transaction, nProtect, TouchEn nxKey, Veraport, Delfino, IPinside, AnySign 같은 인터넷 뱅킹용
@@ -307,6 +319,7 @@ macOS 가 가끔 균형을 한쪽으로 밀어 버리는 문제를 막아 줍니
 | 최대화 / 가운데 / 원래 위치 | <kbd>⌃</kbd><kbd>⌥</kbd> + <kbd>↩</kbd> / <kbd>C</kbd> / <kbd>⌫</kbd> |
 | 다음 / 이전 디스플레이 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + <kbd>→</kbd> <kbd>←</kbd> |
 | 디스플레이 배치도 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd> |
+| 모니터 입력 전환 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>M</kbd> |
 | 런처 | <kbd>⌥</kbd><kbd>Space</kbd> |
 
 > Magnet 이나 Raycast 를 함께 띄워 두면 같은 단축키가 겹칩니다. 하나만 쓰세요.
@@ -342,6 +355,7 @@ claude mcp add rising-kit -s user -- "/Applications/Rising Kit.app/Contents/MacO
 | `tidy_files` | 다운로드 · 스크린샷 정리 미리보기 · 실행 · 되돌리기 |
 | `audio_balance` | 좌우 음량 균형 확인 · 고정 |
 | `pdf_to_png` | PDF 를 PNG 로 변환 |
+| `monitor_input` | 모니터 입력 전환 (DDC/CI) · 모니터 목록 · 기본값 설정 |
 
 ## 설정 파일
 

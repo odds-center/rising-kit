@@ -175,6 +175,39 @@ enum Control {
             if let error = service.lastError { result["staleBecause"] = error }
             return ["result": result]
 
+        case "monitor_input":
+            let config = ConfigStore.shared.config
+            switch args["action"] as? String ?? "list" {
+            case "list":
+                let displays = MonitorInput.externals().map { display -> [String: Any] in
+                    let current = MonitorInput.currentInput(of: display)
+                    return ["name": display.name, "currentInput": current ?? NSNull(),
+                            "currentInputName": current.flatMap(DDC.inputName) ?? NSNull()]
+                }
+                return ["result": ["monitors": displays, "targetInput": config.monitorInput,
+                                   "targetInputName": DDC.inputName(config.monitorInput) ?? NSNull(),
+                                   "targetMonitor": config.monitorName.map { $0 as Any } ?? NSNull(),
+                                   "hotkey": (Commands.all.first { $0.id == "monitor.switchInput" }?.combo?.string).map { $0 as Any } ?? NSNull()]]
+            case "switch":
+                let value = number(args["input"]).map { Int($0) } ?? config.monitorInput
+                switch MonitorInput.switchInput(to: value, display: args["display"] as? String) {
+                case .success(let names): return ["result": ["switched": names, "input": value]]
+                case .failure(let error): return ["error": error.message]
+                }
+            case "configure":
+                let value = number(args["input"]).map { Int($0) }
+                if let value, !(0...0xFFFF).contains(value) { return ["error": "input must be 0-65535."] }
+                let name = args["display"] as? String
+                ConfigStore.shared.update { config in
+                    if let value { config.monitorInput = value }
+                    if let name { config.monitorName = name.isEmpty ? nil : name }
+                }
+                let saved = ConfigStore.shared.config
+                return ["result": ["targetInput": saved.monitorInput, "targetMonitor": saved.monitorName.map { $0 as Any } ?? NSNull()]]
+            default:
+                return ["error": "action must be list, switch, or configure."]
+            }
+
         case "run_command":
             guard let id = args["command"] as? String, let command = Commands.all.first(where: { $0.id == id }) else {
                 return ["error": "Unknown command. Call list_shortcuts for the valid command ids."]

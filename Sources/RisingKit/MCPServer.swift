@@ -76,6 +76,18 @@ enum MCPServer {
             ],
         ],
         [
+            "name": "monitor_input",
+            "description": "Switch an external monitor's input source over DDC/CI, for a monitor shared with another computer (Apple Silicon only). `list` names the connected external monitors and tries to read their current input (many monitors or ports cannot be read, so null is common) along with the configured target. `switch` sends `input` (default: the configured value; MCCS: DisplayPort 1 = 15, DisplayPort 2 = 16, HDMI 1 = 17, HDMI 2 = 18, USB-C = 27) to the monitors whose name contains `display` (default: the configured name, or every external monitor). After a switch this Mac's picture leaves that monitor. `configure` saves `input` and/or `display` as the defaults used by the hotkey (`display` \"\" clears it).",
+            "inputSchema": [
+                "type": "object",
+                "properties": [
+                    "action": ["type": "string", "enum": ["list", "switch", "configure"]],
+                    "input": ["type": "number"],
+                    "display": ["type": "string", "description": "Part of the monitor name from `list`."],
+                ] as [String: Any],
+            ],
+        ],
+        [
             "name": "run_command",
             "description": "Run a Rising Kit command by id, exactly as its hotkey would: e.g. `map.toggle` opens the display map, `launcher.toggle` the launcher, `window.leftHalf` places the frontmost window, `layout:NAME` applies a layout. Ids come from list_shortcuts.",
             "inputSchema": ["type": "object", "properties": ["command": ["type": "string"]], "required": ["command"]],

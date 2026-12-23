@@ -71,6 +71,9 @@ enum Commands {
         Command(id: "clipboard.open", title: "클립보드 기록", symbol: "doc.on.clipboard",
                 keywords: ["clipboard", "history", "복사", "붙여넣기"],
                 defaultShortcut: "ctrl+opt+v") { openClipboard() },
+        Command(id: "monitor.switchInput", title: "모니터 입력 전환 (다른 컴퓨터로)", symbol: "display.2",
+                keywords: ["monitor input", "kvm", "hdmi", "displayport", "ddc", "모니터", "입력", "윈도우", "전환"],
+                defaultShortcut: "ctrl+opt+shift+m") { MonitorInput.switchAndReport() },
     ]
 
     static let tools: [Command] = [

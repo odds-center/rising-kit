@@ -970,3 +970,27 @@ final class AppVersionTests: XCTestCase {
         XCTAssertFalse(AppVersion.isNewer("0.12.0-beta", than: "0.12.0"))
     }
 }
+
+final class DDCTests: XCTestCase {
+    func testSetInputPacketMatchesKnownBytes() {
+        // DisplayPort 1(15) 로 바꾸기: 84 03 60 00 0F + 체크섬(6E^51^84^03^60^00^0F)
+        XCTAssertEqual(DDC.setPacket(vcp: 0x60, value: 15), [0x84, 0x03, 0x60, 0x00, 0x0F, 0x6E ^ 0x51 ^ 0x84 ^ 0x03 ^ 0x60 ^ 0x0F])
+        XCTAssertEqual(DDC.getPacket(vcp: 0x60), [0x82, 0x01, 0x60, 0x6E ^ 0x51 ^ 0x82 ^ 0x01 ^ 0x60])
+    }
+
+    func testParseReply() {
+        let reply: [UInt8] = [0x6E, 0x88, 0x02, 0x00, 0x60, 0x00, 0x00, 0x12, 0x00, 0x11, 0x00, 0x00]
+        XCTAssertEqual(DDC.parseReply(reply, vcp: 0x60)?.current, 17)
+        XCTAssertEqual(DDC.parseReply(reply, vcp: 0x60)?.max, 18)
+        // 엉뚱한 바이트(읽기를 지원하지 않는 포트에서 흔함)는 무시
+        XCTAssertNil(DDC.parseReply([0x6E, 0x3F, 0xE3, 0x85, 0x00, 0xF0, 0x37, 0, 0, 0, 4, 0xFA], vcp: 0x60))
+    }
+
+    func testEDIDName() {
+        var edid = [UInt8](repeating: 0, count: 128)
+        let descriptor: [UInt8] = [0, 0, 0, 0xFC, 0] + Array("V32Q-75\n     ".utf8)
+        edid.replaceSubrange(72..<90, with: descriptor)
+        XCTAssertEqual(DDC.edidName(edid), "V32Q-75")
+        XCTAssertNil(DDC.edidName([UInt8](repeating: 0, count: 128)))
+    }
+}
