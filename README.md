@@ -259,11 +259,11 @@ api - 결제 오류 수정
 끼어들어 출력이 바뀌었을 때 연결된 것 중 가장 위 순위의 장치로 되돌립니다. 순서는 ▲▼ 로 바꾸고,
 메뉴에서 직접 고른 장치는 맨 위로 올라갑니다. 음장 효과나 이퀄라이저는 다루지 않습니다.
 
-### 🖥️ 모니터 입력 전환 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>M</kbd>
+### 🖥️ 모니터 입력 전환 <kbd>⌥</kbd><kbd>⇧</kbd><kbd>PageUp</kbd>
 
 모니터 하나에 맥과 다른 컴퓨터(예: 윈도우 PC)를 같이 꽂아 쓸 때, 단축키로 모니터 입력을 상대 쪽으로 넘깁니다.
 모니터에 DDC/CI 명령을 직접 보내므로 두 컴퓨터가 서로 통신할 필요는 없습니다.
-윈도우 쪽은 [Rising Kit for Windows](https://github.com/odds-center/rising-kit-windows) 의 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd> 으로 맥에 돌려줍니다.
+윈도우 쪽은 [Rising Kit for Windows](https://github.com/odds-center/rising-kit-windows) 의 같은 키 <kbd>Shift</kbd><kbd>Alt</kbd><kbd>PageUp</kbd> 으로 맥에 돌려줍니다.
 
 - 기본은 **DisplayPort 1(15)** 로 넘깁니다. 다른 입력이면 설정 파일의 `monitorInput` (HDMI 1 = 17, HDMI 2 = 18, DisplayPort 2 = 16, USB-C = 27) 을 바꾸거나, Claude 에게 `monitor_input` 으로 바꿔 달라고 합니다.
 - 외부 모니터가 여럿이면 `monitorName` 에 그 모니터 이름의 일부를 넣어야 다른 모니터까지 넘어가지 않습니다.
@@ -319,7 +319,7 @@ macOS 가 가끔 균형을 한쪽으로 밀어 버리는 문제를 막아 줍니
 | 최대화 / 가운데 / 원래 위치 | <kbd>⌃</kbd><kbd>⌥</kbd> + <kbd>↩</kbd> / <kbd>C</kbd> / <kbd>⌫</kbd> |
 | 다음 / 이전 디스플레이 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> + <kbd>→</kbd> <kbd>←</kbd> |
 | 디스플레이 배치도 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd> |
-| 모니터 입력 전환 | <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>M</kbd> |
+| 모니터 입력 전환 | <kbd>⌥</kbd><kbd>⇧</kbd><kbd>PageUp</kbd> (맥북 키보드는 <kbd>⌥</kbd><kbd>⇧</kbd><kbd>fn</kbd><kbd>↑</kbd>) |
 | 런처 | <kbd>⌥</kbd><kbd>Space</kbd> |
 
 > Magnet 이나 Raycast 를 함께 띄워 두면 같은 단축키가 겹칩니다. 하나만 쓰세요.

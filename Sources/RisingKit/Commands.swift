@@ -73,7 +73,7 @@ enum Commands {
                 defaultShortcut: "ctrl+opt+v") { openClipboard() },
         Command(id: "monitor.switchInput", title: "모니터 입력 전환 (다른 컴퓨터로)", symbol: "display.2",
                 keywords: ["monitor input", "kvm", "hdmi", "displayport", "ddc", "모니터", "입력", "윈도우", "전환"],
-                defaultShortcut: "ctrl+opt+shift+m") { MonitorInput.switchAndReport() },
+                defaultShortcut: "opt+shift+pageup") { MonitorInput.switchAndReport() },
     ]
 
     static let tools: [Command] = [

@@ -33,6 +33,8 @@ extension KeyCombo {
         case "space": return " "
         case "tab": return "\t"
         case "escape": return "\u{1B}"
+        case "pageup": return "\u{F72C}"
+        case "pagedown": return "\u{F72D}"
         default:
             if key.hasPrefix("f"), let n = Int(key.dropFirst()), let scalar = Unicode.Scalar(0xF704 + n - 1) {
                 return String(Character(scalar))

@@ -158,10 +158,13 @@ final class KeyComboTests: XCTestCase {
         XCTAssertEqual(KeyCombo("alt+space")?.display, "⌥Space")
         XCTAssertEqual(KeyCombo("ctrl+opt+1")?.keyCode, 18)
         XCTAssertEqual(KeyCombo("f5")?.keyCode, 96)
+        XCTAssertEqual(KeyCombo("shift+alt+pgup")?.string, "opt+shift+pageup")
+        XCTAssertEqual(KeyCombo("opt+shift+pageup")?.display, "⌥⇧⇞")
+        XCTAssertEqual(KeyCombo("opt+shift+pageup")?.keyCode, 116)
     }
 
     func testRoundTrip() {
-        for s in ["ctrl+opt+u", "ctrl+opt+cmd+right", "opt+space", "ctrl+opt+delete", "cmd+shift+f12"] {
+        for s in ["ctrl+opt+u", "ctrl+opt+cmd+right", "opt+space", "ctrl+opt+delete", "cmd+shift+f12", "opt+shift+pagedown"] {
             XCTAssertEqual(KeyCombo(s)?.string, s)
             XCTAssertEqual(KeyCombo(KeyCombo(s)!.string), KeyCombo(s))
         }

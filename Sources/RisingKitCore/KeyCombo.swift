@@ -83,11 +83,13 @@ public struct KeyCombo: Equatable {
     private static let aliases: [String: String] = [
         "enter": "return", "backspace": "delete", "esc": "escape", "spacebar": "space",
         "←": "left", "→": "right", "↑": "up", "↓": "down",
+        "pgup": "pageup", "pgdn": "pagedown", "⇞": "pageup", "⇟": "pagedown",
     ]
 
     private static let symbols: [String: String] = [
         "left": "←", "right": "→", "up": "↑", "down": "↓",
         "return": "↩", "delete": "⌫", "space": "Space", "tab": "⇥", "escape": "⎋",
+        "pageup": "⇞", "pagedown": "⇟",
     ]
 
     public static let keyCodes: [String: UInt32] = [
@@ -101,5 +103,6 @@ public struct KeyCombo: Equatable {
         "f1": 122, "f2": 120, "f3": 99, "f4": 118, "f5": 96, "f6": 97, "f7": 98, "f8": 100,
         "f9": 101, "f10": 109, "f11": 103, "f12": 111,
         "left": 123, "right": 124, "down": 125, "up": 126,
+        "pageup": 116, "pagedown": 121,
     ]
 }

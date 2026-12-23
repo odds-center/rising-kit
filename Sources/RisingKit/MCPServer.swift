@@ -99,7 +99,7 @@ enum MCPServer {
         ],
         [
             "name": "set_shortcut",
-            "description": "Change the global hotkey of a command. `shortcut` is modifiers joined by + and one key, e.g. \"ctrl+opt+1\" or \"cmd+shift+f5\" (keys: letters, digits, left/right/up/down, return, delete, space, tab, f1-f12). Pass \"\" to remove the hotkey or \"default\" to restore the default. Fails if another command already uses the combination.",
+            "description": "Change the global hotkey of a command. `shortcut` is modifiers joined by + and one key, e.g. \"ctrl+opt+1\" or \"cmd+shift+f5\" (keys: letters, digits, left/right/up/down, pageup/pagedown, return, delete, space, tab, f1-f12). Pass \"\" to remove the hotkey or \"default\" to restore the default. Fails if another command already uses the combination.",
             "inputSchema": [
                 "type": "object",
                 "properties": [
